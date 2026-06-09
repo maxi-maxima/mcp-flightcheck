@@ -1,0 +1,23 @@
+name: MCP Flightcheck
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  mcp-flightcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run MCP Flightcheck
+        run: npx mcp-flightcheck check . --out reports
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-flightcheck-report
+          path: reports/
